@@ -37,26 +37,16 @@ const solidityTypes = () => {
     'ufixed',
   ];
 
-  const ints = Array.from(new Array(32)).map(
-    (_, index) => `int${(index + 1) * 8}`,
-  );
-  const uints = Array.from(new Array(32)).map(
-    (_, index) => `uint${(index + 1) * 8}`,
-  );
-  const bytes = Array.from(new Array(32)).map(
-    (_, index) => `bytes${index + 1}`,
-  );
+  const ints = Array.from({ length: 32 }, (_, index) => `int${(index + 1) * 8}`);
+  const uints = Array.from({ length: 32 }, (_, index) => `uint${(index + 1) * 8}`);
+  const bytes = Array.from({ length: 32 }, (_, index) => `bytes${index + 1}`);
 
-  const fixedM = Array.from(new Array(32)).map(
-    (_, index) => `fixed${(index + 1) * 8}`,
-  );
-  const ufixedM = Array.from(new Array(32)).map(
-    (_, index) => `ufixed${(index + 1) * 8}`,
-  );
-  const fixed = Array.from(new Array(80)).map((_, index) =>
+  const fixedM = Array.from({ length: 32 }, (_, index) => `fixed${(index + 1) * 8}`);
+  const ufixedM = Array.from({ length: 32 }, (_, index) => `ufixed${(index + 1) * 8}`);
+  const fixed = Array.from({ length: 80 }, (_, index) =>
     fixedM.map((aFixedM) => `${aFixedM}x${index + 1}`),
   );
-  const ufixed = Array.from(new Array(80)).map((_, index) =>
+  const ufixed = Array.from({ length: 80 }, (_, index) =>
     ufixedM.map((auFixedM) => `${auFixedM}x${index + 1}`),
   );
 
