@@ -37,18 +37,19 @@ const locks = new Set();
  * @param options.requestPermissionsForOrigin - A hook that requests CAIP-25 permissions for the origin.
  * @returns A promise that resolves to nothing
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function requestEthereumAccountsHandler(
-  req,
-  res,
-  _next,
-  end,
+  req: any,
+  res: any,
+  _next: any,
+  end: (error?: Error | unknown) => void,
   {
     getAccounts,
     getUnlockPromise,
     getCaip25PermissionFromLegacyPermissionsForOrigin,
     requestPermissionsForOrigin,
-  },
-) {
+  }: Record<string, any>,
+): Promise<void> {
   const { origin } = req;
   if (locks.has(origin)) {
     res.error = rpcErrors.resourceUnavailable(

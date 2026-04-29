@@ -49,9 +49,13 @@ export const CaveatFactories = Object.freeze({
  * findNetworkClientIdByChainId: (chainId: `0x${string}`) => string,
  * }} options - Options bag.
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getCaveatSpecifications = ({
   listAccounts,
   findNetworkClientIdByChainId,
+}: {
+  listAccounts: () => any[];
+  findNetworkClientIdByChainId: (chainId: string) => string;
 }) => ({
   [Caip25CaveatType]: caip25CaveatBuilder({
     listAccounts,
@@ -68,7 +72,8 @@ export const getCaveatSpecifications = ({
  * PermissionController.
  *
  */
-export const getPermissionSpecifications = () => ({
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const getPermissionSpecifications = (): Record<string, any> => ({
   [caip25EndowmentBuilder.targetName]:
     caip25EndowmentBuilder.specificationBuilder({}),
 });

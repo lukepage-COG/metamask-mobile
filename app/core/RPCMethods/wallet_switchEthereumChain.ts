@@ -19,13 +19,14 @@ import { MESSAGE_TYPE } from '../createTracingMiddleware';
  * @param params.hooks - Method hooks passed to the method implementation.
  * @returns {void}.
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const wallet_switchEthereumChain = async ({
   req,
   res,
   requestUserApproval,
   analytics,
   hooks,
-}) => {
+}: Record<string, any>): Promise<void> => {
   const {
     CurrencyRateController,
     NetworkController,

@@ -3,10 +3,16 @@ import { Buffer } from 'buffer';
 import { Duplex } from 'readable-stream';
 
 // eslint-disable-next-line no-empty-function
-const noop = () => {};
+const noop = (): void => {};
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export default class PortDuplexStream extends Duplex {
-  constructor(port, url) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private _port: any;
+  private _url: string;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  constructor(port: any, url: string) {
     super({
       objectMode: true,
     });
@@ -23,7 +29,8 @@ export default class PortDuplexStream extends Duplex {
    * @private
    * @param {Object} msg - Payload from the onMessage listener of Port
    */
-  _onMessage = function (msg) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  _onMessage = function (this: PortDuplexStream, msg: any): void {
     if (Buffer.isBuffer(msg)) {
       delete msg._isBuffer;
       const data = new Buffer(msg);
@@ -39,7 +46,7 @@ export default class PortDuplexStream extends Duplex {
    *
    * @private
    */
-  _onDisconnect = function () {
+  _onDisconnect = function (this: PortDuplexStream): void {
     this.destroy && this.destroy();
   };
 
@@ -57,7 +64,8 @@ export default class PortDuplexStream extends Duplex {
    * @param {string} encoding Encoding to use when writing payload
    * @param {Function} cb Called when writing is complete or an error occurs
    */
-  _write = function (msg, encoding, cb) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  _write = function (this: PortDuplexStream, msg: any, encoding: string, cb: (error?: Error | null) => void): void {
     try {
       if (Buffer.isBuffer(msg)) {
         const data = msg.toJSON();
