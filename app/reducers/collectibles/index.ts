@@ -8,52 +8,60 @@ import { selectSelectedInternalAccountAddress } from '../../selectors/accountsCo
 import { compareTokenIds } from '../../util/tokens';
 import { createDeepEqualSelector } from '../../selectors/util';
 
-const favoritesSelector = (state) => state.collectibles.favorites;
+// TODO: Replace with proper RootState type once all reducers are typed
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const favoritesSelector = (state: any) => state.collectibles.favorites;
 
-export const isNftFetchingProgressSelector = (state) =>
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const isNftFetchingProgressSelector = (state: any) =>
   state.collectibles.isNftFetchingProgress;
 
 export const collectibleContractsSelector = createSelector(
   selectSelectedInternalAccountAddress,
   selectChainId,
   selectAllNftContracts,
-  (address, chainId, allNftContracts) =>
+  (address: string, chainId: string, allNftContracts: Record<string, Record<string, unknown[]>>) =>
     allNftContracts[address]?.[chainId] || [],
 );
 
 export const multichainCollectibleContractsSelector = createSelector(
   selectSelectedInternalAccountAddress,
   selectAllNftContracts,
-  (address, allNftContracts) => allNftContracts[address] || {},
+  (address: string, allNftContracts: Record<string, Record<string, unknown[]>>) => allNftContracts[address] || {},
 );
 
 export const collectiblesSelector = createDeepEqualSelector(
   selectSelectedInternalAccountAddress,
   selectChainId,
   selectAllNfts,
-  (address, chainId, allNfts) => allNfts[address]?.[chainId] || [],
+  (address: string, chainId: string, allNfts: Record<string, Record<string, unknown[]>>) => allNfts[address]?.[chainId] || [],
 );
 
 export const multichainCollectiblesSelector = createDeepEqualSelector(
   selectSelectedInternalAccountAddress,
   selectAllNfts,
-  (address, allNfts) => allNfts[address] || {},
+  (address: string, allNfts: Record<string, Record<string, unknown[]>>) => allNfts[address] || {},
 );
 
 export const favoritesCollectiblesSelector = createSelector(
   selectSelectedInternalAccountAddress,
   selectChainId,
   favoritesSelector,
-  (address, chainId, favorites) => favorites[address]?.[chainId] || [],
+  (address: string, chainId: string, favorites: Record<string, Record<string, FavoriteCollectible[]>>) => favorites[address]?.[chainId] || [],
 );
+
+interface FavoriteCollectible {
+  tokenId: string;
+  address: string;
+}
 
 export const isCollectibleInFavoritesSelector = createSelector(
   favoritesCollectiblesSelector,
-  (state, collectible) => collectible,
-  (favoriteCollectibles, collectible) =>
+  (_state: unknown, collectible: FavoriteCollectible) => collectible,
+  (favoriteCollectibles: FavoriteCollectible[], collectible: FavoriteCollectible) =>
     Boolean(
       favoriteCollectibles.find(
-        ({ tokenId, address }) =>
+        ({ tokenId, address }: FavoriteCollectible) =>
           // TO DO: Remove after moving favorites to controllers.
           compareTokenIds(tokenId, collectible.tokenId) &&
           address === collectible.address,
@@ -62,43 +70,56 @@ export const isCollectibleInFavoritesSelector = createSelector(
 );
 
 const getFavoritesCollectibles = (
-  favoriteCollectibles,
-  selectedAddress,
-  chainId,
-) => favoriteCollectibles[selectedAddress]?.[chainId] || [];
+  favoriteCollectibles: Record<string, Record<string, FavoriteCollectible[]>>,
+  selectedAddress: string,
+  chainId: string,
+): FavoriteCollectible[] => favoriteCollectibles[selectedAddress]?.[chainId] || [];
 
-export const ADD_FAVORITE_COLLECTIBLE = 'ADD_FAVORITE_COLLECTIBLE';
-export const REMOVE_FAVORITE_COLLECTIBLE = 'REMOVE_FAVORITE_COLLECTIBLE';
-export const SHOW_NFT_FETCHING_LOADER = 'SHOW_NFT_FETCHING_LOADER';
-export const HIDE_NFT_FETCHING_LOADER = 'HIDE_NFT_FETCHING_LOADER';
+export const ADD_FAVORITE_COLLECTIBLE = 'ADD_FAVORITE_COLLECTIBLE' as const;
+export const REMOVE_FAVORITE_COLLECTIBLE = 'REMOVE_FAVORITE_COLLECTIBLE' as const;
+export const SHOW_NFT_FETCHING_LOADER = 'SHOW_NFT_FETCHING_LOADER' as const;
+export const HIDE_NFT_FETCHING_LOADER = 'HIDE_NFT_FETCHING_LOADER' as const;
 
-const initialState = {
+export interface CollectiblesState {
+  favorites: Record<string, Record<string, FavoriteCollectible[]>>;
+  isNftFetchingProgress: boolean;
+}
+
+// TODO: Define a proper union type for collectible actions
+interface CollectibleAction {
+  type: string;
+  selectedAddress?: string;
+  chainId?: string;
+  collectible?: FavoriteCollectible;
+}
+
+const initialState: CollectiblesState = {
   favorites: {},
   isNftFetchingProgress: false,
 };
 
-const collectiblesFavoritesReducer = (state = initialState, action) => {
+const collectiblesFavoritesReducer = (state: CollectiblesState = initialState, action: CollectibleAction): CollectiblesState => {
   switch (action.type) {
     case ADD_FAVORITE_COLLECTIBLE: {
       const { selectedAddress, chainId, collectible } = action;
       const collectibles = getFavoritesCollectibles(
         state.favorites,
-        selectedAddress,
-        chainId,
+        selectedAddress!,
+        chainId!,
       );
       collectibles.push({
-        tokenId: collectible.tokenId,
-        address: collectible.address,
+        tokenId: collectible!.tokenId,
+        address: collectible!.address,
       });
       const selectedAddressCollectibles =
-        state.favorites[selectedAddress] || [];
+        state.favorites[selectedAddress!] || [];
       return {
         ...state,
         favorites: {
           ...state.favorites,
-          [selectedAddress]: {
+          [selectedAddress!]: {
             ...selectedAddressCollectibles,
-            [chainId]: collectibles.slice(),
+            [chainId!]: collectibles.slice(),
           },
         },
       };
@@ -107,25 +128,25 @@ const collectiblesFavoritesReducer = (state = initialState, action) => {
       const { selectedAddress, chainId, collectible } = action;
       const collectibles = getFavoritesCollectibles(
         state.favorites,
-        selectedAddress,
-        chainId,
+        selectedAddress!,
+        chainId!,
       );
       const indexToRemove = collectibles.findIndex(
-        ({ tokenId, address }) =>
+        ({ tokenId, address }: FavoriteCollectible) =>
           // TO DO: Remove after moving favorites to controllers.
-          compareTokenIds(tokenId, collectible.tokenId) &&
-          address === collectible.address,
+          compareTokenIds(tokenId, collectible!.tokenId) &&
+          address === collectible!.address,
       );
       collectibles.splice(indexToRemove, 1);
       const selectedAddressCollectibles =
-        state.favorites[selectedAddress] || [];
+        state.favorites[selectedAddress!] || [];
       return {
         ...state,
         favorites: {
           ...state.favorites,
-          [selectedAddress]: {
+          [selectedAddress!]: {
             ...selectedAddressCollectibles,
-            [chainId]: collectibles.slice(),
+            [chainId!]: collectibles.slice(),
           },
         },
       };
