@@ -3,22 +3,18 @@ import { ContractFactory } from '@ethersproject/contracts';
 import { SMART_CONTRACTS, contractConfiguration } from './smart-contracts';
 import ContractAddressRegistry from './contract-address-registry';
 
-/*
- * Ganache seeder is used to seed initial smart contract or set initial blockchain state.
- */
 class GanacheSeeder {
-  constructor(ganacheProvider) {
+  smartContractRegistry: ContractAddressRegistry;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ganacheProvider: any;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  constructor(ganacheProvider: any) {
     this.smartContractRegistry = new ContractAddressRegistry();
     this.ganacheProvider = ganacheProvider;
   }
 
-  /**
-   * Deploy initial smart contracts that can be used later within the e2e tests.
-   *
-   * @param contractName
-   */
-
-  async deploySmartContract(contractName) {
+  async deploySmartContract(contractName: string): Promise<void> {
     const ethersProvider = new Web3Provider(this.ganacheProvider, 'any');
     const signer = ethersProvider.getSigner();
     const fromAddress = await signer.getAddress();
@@ -62,26 +58,14 @@ class GanacheSeeder {
     this.storeSmartContractAddress(contractName, contract.address);
   }
 
-  /**
-   * Store deployed smart contract address within the environment variables
-   * to make it available everywhere.
-   *
-   * @param contractName
-   * @param contractAddress
-   */
-  storeSmartContractAddress(contractName, contractAddress) {
+  storeSmartContractAddress(contractName: string, contractAddress: string): void {
     this.smartContractRegistry.storeNewContractAddress(
       contractName,
       contractAddress,
     );
   }
 
-  /**
-   * Return an instance of the currently used smart contract registry.
-   *
-   * @returns ContractAddressRegistry
-   */
-  getContractRegistry() {
+  getContractRegistry(): ContractAddressRegistry {
     return this.smartContractRegistry;
   }
 }
