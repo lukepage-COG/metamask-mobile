@@ -28,7 +28,8 @@ const waitForInteraction = async () =>
   });
 
 // Utility function to find or add an item in an array and return the updated array and index
-const addOrUpdateIndex = (array, value, comparator) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const addOrUpdateIndex = (array: any[], value: any, comparator: (item: any) => boolean) => {
   const index = array.findIndex(comparator);
   if (index === -1) {
     return {
@@ -49,13 +50,14 @@ const addOrUpdateIndex = (array, value, comparator) => {
  * @param params.hooks - Method hooks passed to the method implementation.
  * @returns {Nothing}.
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const wallet_addEthereumChain = async ({
   req,
   res,
   requestUserApproval,
   analytics,
   hooks,
-}) => {
+}: Record<string, any>): Promise<void> => {
   const {
     NetworkController,
     MultichainNetworkController,

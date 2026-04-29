@@ -38,8 +38,9 @@ import { MetricsEventBuilder } from './Analytics/MetricsEventBuilder';
  */
 class SecureKeychain {
   isAuthenticating = false;
+  static instance: SecureKeychain;
 
-  constructor(code) {
+  constructor(code: string) {
     if (!SecureKeychain.instance) {
       privates.set(this, { code });
       SecureKeychain.instance = this;
@@ -48,18 +49,20 @@ class SecureKeychain {
     return SecureKeychain.instance;
   }
 
-  encryptPassword(password) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  encryptPassword(password: string): Promise<any> {
     return encryptor.encrypt(privates.get(this).code, { password });
   }
 
-  decryptPassword(str) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  decryptPassword(str: string): Promise<any> {
     return encryptor.decrypt(privates.get(this).code, str);
   }
 }
-let instance;
+let instance: SecureKeychain;
 
 export default {
-  init(salt) {
+  init(salt: string) {
     instance = new SecureKeychain(salt);
 
     if (Device.isAndroid && Keychain.SECURITY_LEVEL?.SECURE_HARDWARE)
@@ -115,7 +118,7 @@ export default {
     return null;
   },
 
-  async setGenericPassword(password, type) {
+  async setGenericPassword(password: string, type: string) {
     const authOptions = {
       accessible: Keychain.ACCESSIBLE.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
     };
