@@ -160,7 +160,9 @@ const createStyles = (theme) =>
 /**
  * View to interact with a previously generated payment request link
  */
-class PaymentRequestSuccess extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class PaymentRequestSuccess extends PureComponent<any, any> {
   state = {
     link: '',
     qrLink: '',

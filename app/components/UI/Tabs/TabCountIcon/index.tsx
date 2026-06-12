@@ -30,7 +30,9 @@ const createStyles = (colors: any) =>
  * PureComponent that renders an icon showing
  * the current number of open tabs
  */
-class TabCountIcon extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class TabCountIcon extends PureComponent<any, any> {
   render() {
     const { tabCount, style } = this.props;
     // TODO: Replace "any" with type

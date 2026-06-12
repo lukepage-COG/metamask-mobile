@@ -31,7 +31,9 @@ const customGasHeightPlaceHolder = 400;
 /**
  * PureComponent that handles most of the animation/transition logic
  */
-class AnimatedTransactionModal extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class AnimatedTransactionModal extends PureComponent<any, any> {
   state = {
     originComponent:
       React.Children.toArray(this.props?.children).length > 1

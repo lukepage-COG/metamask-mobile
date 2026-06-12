@@ -55,7 +55,9 @@ const createStyles = (colors: any) =>
  * View that displays a specific collectible contract
  * including the overview (name, address, symbol, logo, description, total supply)
  */
-class CollectibleContractOverview extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class CollectibleContractOverview extends PureComponent<any, any> {
   onAdd = () => {
     const { navigation, collectibleContract } = this.props;
     navigation.push('AddAsset', {

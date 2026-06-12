@@ -62,7 +62,9 @@ const createStyles = (colors: any) =>
  * View that renders a list of Collectibles
  * also known as ERC-721 Tokens
  */
-export default class Collectibles extends PureComponent {
+export default // TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class Collectibles extends PureComponent<any, any> {
   state = {
     refreshing: false,
   };

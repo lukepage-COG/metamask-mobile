@@ -147,7 +147,9 @@ const createStyles = (colors: any) =>
  * View that's part of the <Wallet /> component
  * which shows information about the selected account
  */
-class AccountOverview extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class AccountOverview extends PureComponent<any, any> {
   state = {
     accountLabelEditable: false,
     accountLabel: '',

@@ -91,7 +91,9 @@ const createStyles = (colors: any) =>
     },
   });
 
-export default class SelectComponent extends PureComponent {
+export default // TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class SelectComponent extends PureComponent<any, any> {
   state = {
     pickerVisible: false,
   };

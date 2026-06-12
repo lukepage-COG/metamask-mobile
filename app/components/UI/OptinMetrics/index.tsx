@@ -132,7 +132,9 @@ const createStyles = ({ colors }) =>
 /**
  * View that is displayed in the flow to agree to metrics
  */
-class OptinMetrics extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class OptinMetrics extends PureComponent<any, any> {
   state = {
     /**
      * Used to control the action buttons state.

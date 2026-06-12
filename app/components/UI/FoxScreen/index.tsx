@@ -26,7 +26,9 @@ const createStyles = (colors: any) =>
 
 const foxImage = require('../../../images/branding/fox.png'); // eslint-disable-line import/no-commonjs
 
-export default class FoxScreen extends PureComponent {
+export default // TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class FoxScreen extends PureComponent<any, any> {
   render = () => {
     // TODO: Replace "any" with type
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

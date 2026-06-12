@@ -257,7 +257,9 @@ const MODE_AMOUNT = 'amount';
 /**
  * View to generate a payment request link
  */
-class PaymentRequest extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class PaymentRequest extends PureComponent<any, any> {
   amountInput = React.createRef();
   searchInput = React.createRef();
 

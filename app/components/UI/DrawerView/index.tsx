@@ -332,7 +332,9 @@ const ICON_IMAGES = {
  * View component that displays the MetaMask fox
  * in the middle of the screen
  */
-class DrawerView extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class DrawerView extends PureComponent<any, any> {
   state = {
     showProtectWalletModal: undefined,
     account: {

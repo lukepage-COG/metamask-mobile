@@ -101,7 +101,9 @@ const createStyles = (colors: any) =>
     },
   });
 
-class AccountInfoCard extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class AccountInfoCard extends PureComponent<any, any> {
   render() {
     const {
       accounts,

@@ -153,7 +153,9 @@ const transactionIconSwapFailed = require('../../../images/transaction-icons/swa
 /**
  * View that renders a transaction item part of transactions list
  */
-class TransactionElement extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class TransactionElement extends PureComponent<any, any> {
   state = {
     actionKey: undefined,
     cancelIsOpen: false,

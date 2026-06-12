@@ -38,7 +38,9 @@ import { getPhishingTestResultAsync } from '../../../util/phishingDetection';
 /**
  * Account access approval component
  */
-class AccountApproval extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class AccountApproval extends PureComponent<any, any> {
   state = {
     start: Date.now(),
     confirmDisabled: true,

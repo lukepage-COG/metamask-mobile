@@ -108,7 +108,9 @@ const createStyles = (theme) =>
 /**
  * PureComponent that renders receive options
  */
-class ReceiveRequest extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class ReceiveRequest extends PureComponent<any, any> {
   state = {
     qrModalVisible: false,
     buyModalVisible: false,

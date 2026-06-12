@@ -125,7 +125,9 @@ const createStyles = (colors: any, shadows: any) =>
  * PureComponent that wraps all the thumbnails
  * representing all the open tabs
  */
-class Tabs extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class Tabs extends PureComponent<any, any> {
   thumbnails = {};
 
   state = {

@@ -176,7 +176,9 @@ const createStyles = (colors: any) =>
     },
   });
 
-export default class Coachmark extends PureComponent {
+export default // TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class Coachmark extends PureComponent<any, any> {
   state = {
     ready: false,
   };

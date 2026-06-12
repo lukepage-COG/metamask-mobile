@@ -152,7 +152,9 @@ const createStyles = (colors: any) =>
 /**
  * Copmonent that provides ability to add custom tokens.
  */
-class AddCustomToken extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class AddCustomToken extends PureComponent<any, any> {
   state = {
     address: '',
     symbol: '',

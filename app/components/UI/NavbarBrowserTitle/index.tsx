@@ -66,7 +66,9 @@ const createStyles = (colors: any) =>
  * UI PureComponent that renders inside the navbar
  * showing the view title and the selected network
  */
-class NavbarBrowserTitle extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class NavbarBrowserTitle extends PureComponent<any, any> {
   onTitlePress = () => {
     this.props.route.params?.showUrlModal?.();
   };

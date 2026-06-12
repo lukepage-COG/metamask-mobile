@@ -113,7 +113,9 @@ const openSeaLogo = require('../../../images/opensea-logo-flat-colored-blue.png'
 /**
  * View that contains a collectible contract information as description, total supply and address
  */
-class CollectibleContractInformation extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class CollectibleContractInformation extends PureComponent<any, any> {
   closeModal = () => {
     this.props.onClose(true);
   };

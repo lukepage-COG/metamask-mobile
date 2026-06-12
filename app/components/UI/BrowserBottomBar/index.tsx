@@ -58,7 +58,9 @@ const createStyles = (colors: any) =>
  * Browser bottom bar that contains icons for navigation
  * tab management, url change and other options
  */
-class BrowserBottomBar extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class BrowserBottomBar extends PureComponent<any, any> {
   trackSearchEvent = () => {
     this.props.metrics.trackEvent(
       this.props.metrics

@@ -30,7 +30,9 @@ const styles = StyleSheet.create({
 /**
  * PureComponent that provides ability to search assets.
  */
-export default class AssetList extends PureComponent {
+export default // TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class AssetList extends PureComponent<any, any> {
   onToggleAsset = (key) => {
     const { searchResults, handleSelectAsset } = this.props;
     handleSelectAsset(searchResults[key]);

@@ -98,7 +98,9 @@ const createStyles = (colors: any) =>
     },
   });
 
-export default class PhishingModal extends PureComponent {
+export default // TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class PhishingModal extends PureComponent<any, any> {
   shareToTwitter = () => {
     const tweetText =
       'MetaMask just protected me from a phishing attack! Remember to always stay vigilant when clicking on links. Learn more at https://metamask.io';

@@ -36,7 +36,9 @@ const createStyles = (colors: any) =>
  * UI PureComponent that renders inside the navbar
  * showing the view title and the selected network
  */
-class NavbarTitle extends PureComponent {
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class NavbarTitle extends PureComponent<any, any> {
   static defaultProps = {
     translate: true,
     showSelectedNetwork: true,
