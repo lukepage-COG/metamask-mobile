@@ -1,14 +1,30 @@
-import React, { PureComponent } from 'react';
+import React, { PureComponent, ReactNode } from 'react';
 import {
   Text,
   View,
   TouchableNativeFeedback,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
 } from 'react-native';
 import coalesceNonElementChildren from '@metamask/react-native-button/coalesceNonElementChildren';
 import getStyles from './styledButtonStyles';
 import { ThemeContext, mockTheme } from '../../../util/theme';
 
-import { ViewPropTypes, TextPropTypes } from 'deprecated-react-native-prop-types';
+interface StyledButtonProps {
+  type?: string;
+  onPress?: () => void;
+  onPressOut?: () => void;
+  style?: StyleProp<TextStyle>;
+  children?: ReactNode;
+  disabled?: boolean;
+  styleDisabled?: StyleProp<TextStyle>;
+  testID?: string;
+  disabledContainerStyle?: StyleProp<ViewStyle>;
+  containerStyle?: StyleProp<ViewStyle>;
+  childGroupStyle?: StyleProp<ViewStyle>;
+  allowFontScaling?: boolean;
+}
 
 /**
  * @deprecated The `<StyledButton>` component has been deprecated in favor of the new `<Button>` component from the component-library.
@@ -18,14 +34,16 @@ import { ViewPropTypes, TextPropTypes } from 'deprecated-react-native-prop-types
  * If you would like to help with the replacement of the old `Button` component, please submit a pull request against this GitHub issue:
  * {@link https://github.com/MetaMask/metamask-mobile/issues/8106}
  */
-export default class StyledButton extends PureComponent {
+export default class StyledButton extends PureComponent<StyledButtonProps> {
   static defaultProps = {
     ...PureComponent.defaultProps,
     styleDisabled: { opacity: 0.6 },
     disabledContainerStyle: { opacity: 0.6 },
   };
 
-  renderGroupedChildren = (fontStyle) => {
+  // TODO: Replace "any" with type
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  renderGroupedChildren = (fontStyle: any) => {
     const { disabled } = this.props;
     const style = [
       ...fontStyle,
@@ -37,7 +55,7 @@ export default class StyledButton extends PureComponent {
 
     const children = coalesceNonElementChildren(
       this.props.children,
-      (children, index) => (
+      (children: ReactNode, index: number) => (
         <Text
           key={index}
           style={style}
@@ -64,7 +82,9 @@ export default class StyledButton extends PureComponent {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const colors = (this.context as any).colors || mockTheme.colors;
     const { fontStyle, containerStyle } = getStyles(type, colors);
-    const touchableProps = {};
+    // TODO: Replace "any" with type
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const touchableProps: Record<string, any> = {};
     const containerStyles = [
       ...containerStyle,
       this.props.disabled ? this.props.disabledContainerStyle : null,
@@ -85,7 +105,7 @@ export default class StyledButton extends PureComponent {
         accessibilityRole="button"
       >
         <View style={containerStyles}>
-          {this.renderGroupedChildren(fontStyle, containerStyles)}
+          {this.renderGroupedChildren(fontStyle)}
         </View>
       </TouchableNativeFeedback>
     );
