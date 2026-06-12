@@ -3,7 +3,9 @@ import { View, Image, StyleSheet } from 'react-native';
 import { ThemeContext, mockTheme } from '../../../util/theme';
 import { CommonSelectorsIDs } from '../../../../e2e/selectors/Common.selectors';
 
-const createStyles = (colors) =>
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const createStyles = (colors: any) =>
   StyleSheet.create({
     wrapper: {
       flex: 1,
@@ -24,13 +26,11 @@ const createStyles = (colors) =>
 
 const foxImage = require('../../../images/branding/fox.png'); // eslint-disable-line import/no-commonjs
 
-/**
- * View component that displays the MetaMask fox
- * in the middle of the screen
- */
 export default class FoxScreen extends PureComponent {
   render = () => {
-    const colors = this.context.colors || mockTheme.colors;
+    // TODO: Replace "any" with type
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const colors = (this.context as any).colors || mockTheme.colors;
     const styles = createStyles(colors);
 
     return (

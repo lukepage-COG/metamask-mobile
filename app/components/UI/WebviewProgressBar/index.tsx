@@ -1,25 +1,26 @@
 import React, { PureComponent } from 'react';
-import PropTypes from 'prop-types';
 import ProgressBar from 'react-native-progress/Bar';
 import FadeView from '../FadeView';
 import { ThemeContext, mockTheme } from '../../../util/theme';
 
-/**
- * PureComponent that wraps the ProgressBar
- * and allows to fade it in / out
- * via the boolean prop visible
- */
-export default class WebviewProgressBar extends PureComponent {
-  state = {
-    visible: true,
-  };
+interface WebviewProgressBarProps {
+  // TODO: Replace "any" with type
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  progress?: any;
+}
 
-  static propTypes = {
-    /**
-     * Float that represents the progress complete
-     * between 0 and 1
-     */
-    progress: PropTypes.any,
+interface WebviewProgressBarState {
+  visible: boolean;
+}
+
+export default class WebviewProgressBar extends PureComponent<
+  WebviewProgressBarProps,
+  WebviewProgressBarState
+> {
+  mounted = false;
+
+  state: WebviewProgressBarState = {
+    visible: true,
   };
 
   componentDidMount() {
@@ -49,7 +50,9 @@ export default class WebviewProgressBar extends PureComponent {
   }
 
   render = () => {
-    const colors = this.context.colors || mockTheme.colors;
+    // TODO: Replace "any" with type
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const colors = (this.context as any).colors || mockTheme.colors;
 
     return (
       <FadeView visible={this.state.visible}>

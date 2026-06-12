@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, StyleProp, ViewStyle, ImageStyle } from 'react-native';
 import AssetIcon from '../AssetIcon';
 import Identicon from '../Identicon';
 import isUrl from 'is-url';
@@ -20,14 +19,25 @@ const styles = StyleSheet.create({
   },
 });
 
-const TokenImage = ({ asset, containerStyle, iconStyle, tokenList }) => {
+interface TokenImageProps {
+  // TODO: Replace "any" with type
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  asset?: Record<string, any>;
+  containerStyle?: StyleProp<ViewStyle>;
+  iconStyle?: StyleProp<ImageStyle>;
+  // TODO: Replace "any" with type
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  tokenList?: Record<string, any>;
+}
+
+const TokenImage = ({ asset, containerStyle, iconStyle, tokenList }: TokenImageProps) => {
   const isIpfsGatewayEnabled = useSelector(selectIsIpfsGatewayEnabled);
 
   const assetImage = isUrl(asset?.image) ? asset.image : null;
   const iconUrl =
     assetImage ||
-    tokenList[asset?.address]?.iconUrl ||
-    tokenList[asset?.address?.toLowerCase()]?.iconUrl ||
+    tokenList?.[asset?.address]?.iconUrl ||
+    tokenList?.[asset?.address?.toLowerCase()]?.iconUrl ||
     '';
 
   const isIpfsDisabledAndUriIsIpfs =
@@ -48,14 +58,9 @@ const TokenImage = ({ asset, containerStyle, iconStyle, tokenList }) => {
   );
 };
 
-TokenImage.propTypes = {
-  asset: PropTypes.object,
-  containerStyle: PropTypes.object,
-  iconStyle: PropTypes.object,
-  tokenList: PropTypes.object,
-};
-
-const mapStateToProps = (state) => ({
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const mapStateToProps = (state: any) => ({
   tokenList: selectTokenList(state),
 });
 

@@ -1,6 +1,5 @@
 import React, { PureComponent } from 'react';
-import PropTypes from 'prop-types';
-import { StyleSheet, View, Text, Image } from 'react-native';
+import { StyleSheet, View, Text, Image, ImageSourcePropType, StyleProp, ViewStyle, TextStyle, ImageStyle } from 'react-native';
 import FadeIn from 'react-native-fade-in-image';
 import { fontStyles } from '../../../styles/common';
 import { getHost } from '../../../util/browser';
@@ -10,7 +9,9 @@ import { isNumber } from 'lodash';
 import { isFaviconSVG } from '../../../util/favicon';
 import { SvgUri } from 'react-native-svg';
 
-const createStyles = (colors) =>
+// TODO: Replace "any" with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const createStyles = (colors: any) =>
   StyleSheet.create({
     fallback: {
       alignContent: 'center',
@@ -29,59 +30,32 @@ const createStyles = (colors) =>
     },
   });
 
-/**
- * View that renders a website logo depending of the context
- */
+interface WebsiteIconProps {
+  // TODO: Replace "any" with type
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  style?: any;
+  viewStyle?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>;
+  title?: string;
+  url?: string;
+  transparent?: boolean;
+  icon?: string | { uri?: string };
+  faviconSource?: string;
+}
+
+interface WebsiteIconState {
+  renderIconUrlError: boolean;
+}
+
 /**
  * @deprecated This `<WebsiteIcon>` component has been deprecated, any new usage of it should use Avatar with the favicon variant instead:
  * https://github.com/MetaMask/metamask-mobile/blob/34f9da127435053a32e5f4e9c69ce8aa1e37c394/app/component-library/components/Avatars/Avatar/README.md#L1
  */
-class WebsiteIcon extends PureComponent {
-  static propTypes = {
-    /**
-     * Style object for image
-     */
-    style: PropTypes.object,
-    /**
-     * Style object for main view
-     */
-    viewStyle: PropTypes.object,
-    /**
-     * Style object for text in case url not found
-     */
-    textStyle: PropTypes.object,
-    /**
-     * String corresponding to website title
-     */
-    title: PropTypes.string,
-    /**
-     * String corresponding to website url
-     */
-    url: PropTypes.string,
-    /**
-     * Flag that determines if the background
-     * should be transaparent or not
-     */
-    transparent: PropTypes.bool,
-    /**
-     * Icon image to use, this substitutes getting the icon from the url
-     */
-    icon: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
-
-    /**
-     * Favicon source to use, this substitutes getting the icon from the url
-     * This is populated by the withFaviconAwareness HOC
-     */
-    faviconSource: PropTypes.string,
-  };
-
-  state = {
+class WebsiteIcon extends PureComponent<WebsiteIconProps, WebsiteIconState> {
+  state: WebsiteIconState = {
     renderIconUrlError: false,
   };
 
-  /**
-   * Sets component state to renderIconUrlError to render placeholder image
-   */
   onRenderIconUrlError = async () => {
     await this.setState({ renderIconUrlError: true });
   };
@@ -97,11 +71,10 @@ class WebsiteIcon extends PureComponent {
       icon,
       faviconSource,
     } = this.props;
-    const colors = this.context.colors || mockTheme.colors;
+    // TODO: Replace "any" with type
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const colors = (this.context as any).colors || mockTheme.colors;
     const styles = createStyles(colors);
-    // apiLogoUrl is the url of the icon to be rendered, but it's populated
-    // from the icon prop, if it exists, or from the faviconSource prop
-    // that is provided by the withFaviconAwareness HOC for useFavicon hook.
 
     const apiLogoUrl = {
       uri: (typeof icon === 'string' ? icon : icon?.uri) || faviconSource,
@@ -137,8 +110,8 @@ class WebsiteIcon extends PureComponent {
         {imageSVG ? (
           <SvgUri
             uri={imageSVG}
-            width={style.width}
-            height={style.height}
+            width={style?.width}
+            height={style?.height}
             style={style}
             onError={this.onRenderIconUrlError}
           />
